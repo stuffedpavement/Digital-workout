@@ -48,7 +48,7 @@ body.os-iphone .only-android { display: none !important; }
 body.os-android .only-iphone { display: none !important; }
 .nojs-note { font: 0.85rem var(--sans); color: var(--muted); }
 body.os-iphone .nojs-note, body.os-android .nojs-note { display: none; }
-.start-nav { list-style: none; padding: 0; margin: 36px 0 8px; border-top: 1px solid var(--ink); font-family: var(--sans); }
+.start-nav { list-style: none; padding: 0; margin: 0 0 8px; border-top: 1px solid var(--ink); font-family: var(--sans); }
 .start-nav li { border-bottom: 1px solid var(--rule); }
 .start-nav a { display: grid; grid-template-columns: 2.2em 1fr; gap: 0 10px; padding: 14px 0; text-decoration: none; color: var(--ink); min-height: 44px; }
 .start-nav .n { font-weight: 800; color: var(--orange); font-size: 1.1rem; }
@@ -71,6 +71,9 @@ section > h2:first-child { border-top: 1px solid var(--ink); padding-top: 22px; 
 .apple .label, .android .label, .pc .label { color: var(--green); font-size: 0.85rem; }
 .alert { background: #f9e9e3; border-left: 0; border-radius: 6px; padding: 18px 20px; }
 .alert .label { color: var(--sos); }
+.about { margin-top: 36px; font-size: 0.98rem; }
+.about p { color: var(--ink); }
+h2.about-h { font-size: 1.25rem; margin: 0 0 10px; border: 0; padding: 0; }
 .plainbox { border-left: 0; padding: 18px 0 0; border-top: 1px solid var(--rule); font-size: 0.95rem; color: var(--muted); }
 .plainbox .label { color: var(--ink); }
 .path { font: 600 0.95em var(--sans); }
@@ -94,8 +97,15 @@ details > summary::-webkit-details-marker { display: none; }
 details > summary::after { content: "+"; position: absolute; right: 4px; top: 10px; font-size: 1.4rem; font-weight: 500; color: var(--orange); }
 details[open] > summary::after { content: "\2212"; }
 details > div { padding: 0 0 16px; }
-details.glossary { border-top: 2px solid var(--ink); margin-top: 48px; }
-details.glossary > summary { font-size: 1.15rem; color: var(--ink); }
+details.glossary { border: 1.5px solid var(--green); border-radius: 8px; margin-top: 40px; background: #fff; }
+details.glossary > summary { padding: 16px 56px 16px 18px; color: var(--ink); }
+details.glossary > summary::after { content: "Open"; top: 50%; right: 14px; transform: translateY(-50%); font: 700 0.85rem var(--sans); color: #fff; background: var(--green); border-radius: 6px; padding: 6px 10px; }
+details.glossary[open] > summary::after { content: "Close"; }
+details.glossary[open] > summary .sum-hint { display: none; }
+details.glossary > div { padding: 0 18px 18px; }
+.sum-title { display: block; font-size: 1.15rem; }
+.sum-hint { display: block; font: 500 0.85rem var(--sans); color: var(--muted); margin-top: 2px; }
+details.glossary > summary { padding-right: 84px; }
 nav.toc { margin: 48px 0 0; font-family: var(--sans); }
 nav.toc h2 { font-size: 0.9rem; margin: 0 0 10px; letter-spacing: 0.02em; color: var(--muted); border: 0; padding: 0; }
 nav.toc ol { margin: 0; padding-left: 1.6em; columns: 2 260px; column-gap: 32px; font-size: 0.95rem; }
@@ -103,8 +113,8 @@ nav.toc li { margin: 0 0 6px; break-inside: avoid; }
 nav.toc li::marker { color: var(--orange-text); font-weight: 700; }
 nav.toc p { font-size: 0.9rem; color: var(--muted); margin-top: 10px; }
 .ladder { list-style: none; padding: 0; margin: 16px 0; counter-reset: lad; }
-.ladder li { counter-increment: lad; display: grid; grid-template-columns: 2em 1fr; padding: 10px 0; border-bottom: 1px solid var(--rule); }
-.ladder li::before { content: counter(lad); font: 800 1.05rem var(--sans); color: var(--orange); }
+.ladder li { counter-increment: lad; position: relative; padding: 10px 0 10px 2em; border-bottom: 1px solid var(--rule); }
+.ladder li::before { content: counter(lad); position: absolute; left: 0; top: 10px; font: 800 1.05rem/1.62 var(--sans); color: var(--orange); }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; margin: 14px 0 20px; font: 0.92rem/1.45 var(--sans); }
 th, td { text-align: left; padding: 10px 10px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -193,12 +203,18 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <main class="wrap" id="main">
 
 <p class="nojs-note" style="margin-top:16px">Showing steps for both iPhone and Android.</p>
+<section class="about" id="about">
+<h2 class="about-h">About this guide</h2>
+<p>This guide is general advice, written to help friends and family. It isn't professional security, legal or financial advice. No guide can make you completely safe, but these steps make you a much harder target. Phone settings and menus change with software updates, so if a step doesn't match your phone, search for the setting in your phone's Settings app or check the official guides linked. Nothing here is sponsored, and products mentioned are examples, not endorsements.</p>
+<p>It's mostly about phones and online accounts, because that's where most problems start, with a shorter section on laptops and home devices. Use the iPhone / Android switch at the top to see the steps for your phone; to send someone straight to their version, add #iphone or #android to the end of the address. Digital Workout is put together by Greg. Last checked: November 2026.</p>
+</section>
 
+<h2 class="about-h" style="margin-top:36px">Where do you want to start?</h2>
 <ol class="start-nav" aria-label="Where to start">
-  <li><a href="#start"><span class="n">1</span><strong>Warm up</strong><span class="d">The six essentials. Start with 15 minutes.</span></a></li>
-  <li><a href="#glossary"><span class="n">2</span><strong>Key terms</strong><span class="d">Passkeys, two-factor and other jargon, explained.</span></a></li>
+  <li><a href="#start"><span class="n">→</span><strong>Warm up</strong><span class="d">The six essentials. Start with 15 minutes.</span></a></li>
+  <li><a href="#glossary"><span class="n">→</span><strong>Key terms</strong><span class="d">Passkeys, two-factor and other jargon, explained. Opens the glossary.</span></a></li>
   <li class="sos"><a href="#wrong"><span class="n">!</span><strong>Something gone wrong?</strong><span class="d">Lost phone, hacked account or think you've been scammed.</span></a></li>
-  <li><a href="#checklist"><span class="n">3</span><strong>Your progress</strong><span class="d"><span class="mini-progress">0 done</span>. Build strength at your own pace.</span></a></li>
+  <li><a href="#checklist"><span class="n">→</span><strong>Your progress</strong><span class="d"><span class="mini-progress">0 done</span>. Build strength at your own pace.</span></a></li>
 </ol>
 
 <!-- START HERE -->
@@ -218,7 +234,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </section>
 
 <details class="glossary" id="glossary">
-<summary>Key terms: the jargon, explained</summary>
+<summary><span class="sum-title">Key terms: the jargon, explained</span><span class="sum-hint">Tap to open the glossary</span></summary>
 <div>
 
 <h3 id="g-passkey">Password vs passkey</h3>
@@ -258,10 +274,6 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </div>
 </details>
 
-<div class="box plainbox"><span class="label">About this guide</span>
-<p>This guide is general advice, written to help friends and family. It isn't professional security, legal or financial advice. No guide can make you completely safe, but these steps make you a much harder target. Phone settings and menus change with software updates, so if a step doesn't match your phone, search for the setting in your phone's Settings app or check the official guides linked. Nothing here is sponsored, and products mentioned are examples, not endorsements.</p>
-<p>It's mostly about phones and online accounts, because that's where most problems start, with a shorter section on laptops and home devices. Use the iPhone / Android switch at the top to see the steps for your phone; to send someone straight to their version, add #iphone or #android to the end of the address. Digital Workout is put together by Greg. Last checked: November 2026.</p>
-</div>
 
 
 <nav class="toc" aria-label="Contents">
