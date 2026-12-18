@@ -205,8 +205,8 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p class="nojs-note" style="margin-top:16px">Showing steps for both iPhone and Android.</p>
 <section class="about" id="about">
 <h2 class="about-h">About this guide</h2>
-<p>This guide is general advice, written to help friends and family. It isn't professional security, legal or financial advice. No guide can make you completely safe, but these steps make you a much harder target. Phone settings and menus change with software updates, so if a step doesn't match your phone, search for the setting in your phone's Settings app or check the official guides linked. Nothing here is sponsored, and products mentioned are examples, not endorsements.</p>
-<p>It's mostly about phones and online accounts, because that's where most problems start, with a shorter section on laptops and home devices. Use the iPhone / Android switch at the top to see the steps for your phone; to send someone straight to their version, add #iphone or #android to the end of the address. Digital Workout is put together by Greg. Last checked: December 2026.</p>
+<p>This guide is general advice, written to help friends and family. It isn't professional security, legal or financial advice. No guide can make you completely safe, but these steps make you a much harder target. Phone settings and menus change with software updates, so if a step doesn't match your phone, search for the setting in your phone's Settings app or check the official guides linked.</p>
+<p>It's mostly about phones and online accounts, because that's where most problems start, with a shorter section on laptops and home devices. Use the iPhone / Android switch at the top to see the steps for your phone. Digital Workout is put together by Greg. Last checked: December 2026.</p>
 </section>
 
 <h2 class="about-h" style="margin-top:36px">Where do you want to start?</h2>
@@ -256,6 +256,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <dt>Biometrics</dt><dd>Unlocking with your face or fingerprint (Face ID, Touch ID, fingerprint unlock).</dd>
   <dt>Apple Account / Google Account</dt><dd>The main account behind your phone. Apple Account was previously called Apple ID.</dd>
   <dt>Password manager</dt><dd>An app that creates, stores and fills in a different strong password for every site.</dd>
+  <dt>NCSC</dt><dd>The National Cyber Security Centre, the UK government's official authority on cyber security and part of GCHQ. It publishes free advice for the public.</dd>
   <dt id="g-2fa">Two-factor authentication (2FA)</dt><dd>A second check after your password. Also called two-step verification or multi-factor authentication (MFA).</dd>
   <dt>Verification code</dt><dd>A short one-time number sent by text or shown in an app. Never share one.</dd>
   <dt id="g-auth">Authenticator app</dt><dd>An app that generates verification codes on your phone, so they can't be intercepted by text.</dd>
@@ -285,7 +286,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
     <li><a href="#phone">Lock your phone properly</a></li>
     <li><a href="#account">Your <span class="only-iphone">Apple</span><span class="only-android">Google</span> account: the master key</a></li>
     <li><a href="#email">Your email, and checking you haven't been hacked</a></li>
-    <li><a href="#updates">Updates</a></li>
+    <li><a href="#updates">Keep your phone and apps updated</a></li>
     <li><a href="#passwords">Password managers</a></li>
     <li><a href="#signin">Passkeys, two-factor and authenticator apps</a></li>
     <li><a href="#backups">Backups: protect what you'd hate to lose</a></li>
@@ -330,8 +331,9 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </div>
 
 <h3>Do this</h3>
+<p class="src">How to do each step on your <span class="only-iphone">iPhone</span><span class="only-android">Android phone</span> is below.</p>
 <ol class="steps">
-  <li><strong>Use a passcode of at least 6 digits</strong>, or better, letters and numbers. Not your birthday, 123456 or your bank card PIN.</li>
+  <li><strong>Use a passcode of at least 6 digits</strong> (the code you type to unlock your phone), or better, letters and numbers. Not your birthday, 123456 or your bank card PIN.</li>
   <li><strong>Turn on face or fingerprint unlock</strong>, so you type your passcode in public less often. Biometric unlock doesn't always work, so your passcode still matters.</li>
   <li><strong>Shield your screen</strong> when you type your passcode in public, like a cash machine PIN.</li>
   <li><strong>Set the screen to lock after 1 or 2 minutes.</strong></li>
@@ -373,7 +375,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p>A passcode can't help once the phone is already open in a thief's hand. A few things limit the damage:</p>
 <ul class="plain">
   <li>Keep your <strong>banking apps' own login</strong> (PIN or face check) switched on, so they don't open just because the phone is unlocked.</li>
-  <li class="only-iphone">You can make any app ask for Face ID: press and hold its icon and choose <strong>Require Face ID</strong>. Worth doing for banking, email and photos.</li>
+  <li class="only-iphone"><strong>One of the most useful settings on your iPhone:</strong> you can make any app ask for Face ID before it opens. Press and hold the app's icon and choose <strong>Require Face ID</strong>. If someone grabs your phone while it's unlocked, they still can't get into those apps. Do it for anything with sensitive information: banking and payment apps, email, photos, messages and WhatsApp, notes, your password manager, and health or work apps. It takes seconds per app, and Face ID makes it barely noticeable for you.</li>
   <li class="only-android">Theft Detection Lock (above) is designed exactly for snatch-and-run thefts.</li>
   <li>Be aware of where you use your phone: at the kerbside and outside stations, phones are often snatched from bikes and mopeds.</li>
 </ul>
@@ -401,6 +403,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </div>
 
 <h3>Do this</h3>
+<p class="src">How to do each step on your <span class="only-iphone">iPhone</span><span class="only-android">Android phone</span> is below.</p>
 <ol class="steps">
   <li><strong>Use a strong password you use nowhere else.</strong></li>
   <li><strong>Check two-factor is on</strong> (a second check after your password; see section 7).</li>
@@ -415,7 +418,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Signed-in devices:</strong> <span class="path">Settings › [your name]</span>, then scroll down</li>
   <li><strong>Recovery Contact:</strong> <span class="path">Settings › [your name] › Sign-In &amp; Security › Recovery Contacts</span>. Up to five people with Apple devices. They can't see your data; they can only give you a code to help you get back in.</li>
 </ul>
-<p><strong>Leave "Recovery Key" off</strong> unless you really know what you're doing. If you lose the key and your devices, Apple can't help you get back in.</p>
+<p><strong>Leave "Recovery Key" switched off.</strong> It's an optional 28-character code that replaces Apple's normal help for getting back into your account. If you turned it on and then lost both the code and your devices, nobody (not even Apple) could get you back in. A Recovery Contact is the safer way to protect yourself.</p>
 <p class="src">Source: <a href="https://support.apple.com/102641">Apple: Set up a recovery contact</a></p>
 </div>
 
@@ -473,7 +476,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <!-- 5 -->
 <section id="updates">
-<h2><span class="num">5</span>Updates</h2>
+<h2><span class="num">5</span>Keep your phone and apps updated</h2>
 <div class="meta"><span class="tag today">Do today</span><span class="tag">5 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -533,6 +536,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </div>
 
 <h3>Do this</h3>
+<p class="src">How to do each step on your <span class="only-iphone">iPhone</span><span class="only-android">Android phone</span> is below.</p>
 <ol class="steps">
   <li><strong>Look at its security warnings</strong> for reused, weak or leaked passwords.</li>
   <li><strong>Fix the important ones first:</strong> email, bank, <span class="only-iphone">Apple</span><span class="only-android">Google</span>, Amazon, PayPal, social media. Let the manager generate new passwords.</li>
@@ -550,8 +554,30 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <ul class="plain">
   <li>The built-in managers are protected by your <span class="only-iphone">Apple</span><span class="only-android">Google</span> account, so section 3 matters doubly.</li>
   <li>If you use 1Password or Bitwarden, choose a <strong>long, unique master password</strong>, turn on two-factor for it, and <strong>keep its recovery details somewhere safe</strong> (1Password calls this the Emergency Kit). Note where it's kept in your <a href="#kit">emergency kit</a>.</li>
-  <li>For the few passwords you actually need to remember (your phone, email and password manager), the NCSC suggests <strong>three random words</strong>, such as "coffee train fish", made longer with extra words or characters if needed.</li>
+  <li>For the few passwords you actually need to remember (your phone, email and password manager), the National Cyber Security Centre (NCSC), the UK government's cyber security experts, suggests <strong>three random words</strong>, such as "coffee train fish", made longer with extra words or characters if needed.</li>
 </ul>
+
+<h3>Sharing passwords with family</h3>
+<ul class="plain">
+  <li><strong>Each person should have their own <span class="only-iphone">Apple</span><span class="only-android">Google</span> account.</strong> Being in a family group doesn't share your passwords, but sharing one account does: everyone then sees everything, including photos and messages.</li>
+  <li class="only-iphone"><strong>To share some passwords</strong> (say the broadband, energy or streaming logins), create a <strong>shared group</strong> in the Passwords app: tap <strong>+</strong>, then <strong>New Group</strong>, and invite people. They see only the passwords in that group, and everyone's copy stays up to date.</li>
+  <li class="only-android"><strong>To share some passwords</strong> (say the broadband, energy or streaming logins), Google Password Manager lets you share individual passwords with members of your Google family group.</li>
+</ul>
+
+<details>
+<summary>What to expect: the small annoyances</summary>
+<div>
+<p>Password managers are worth it, but there's some friction at first. Knowing about it helps you stick with it.</p>
+<ul class="plain">
+  <li><strong>Changing old passwords takes time</strong>, so do the important ones first and the rest as you go.</li>
+  <li><strong>Accept the "Save password?" prompt every time</strong>, or the manager never learns your passwords.</li>
+  <li><strong>Autofill sometimes doesn't appear</strong> in some apps or older websites. Open the manager, find the entry and copy the password across.</li>
+  <li><strong>Random passwords are hard to type by hand</strong>, for example on a smart TV or games console. For those few, use three random words instead: still strong, but easy to type.</li>
+  <li><strong>Mixed households</strong> (iPhone and Android, Mac and Windows) find the built-in managers clunkier, which is why 1Password or Bitwarden suit them better.</li>
+  <li><strong>Where offered, passkeys</strong> remove the friction completely: there's no password to type at all.</li>
+</ul>
+</div>
+</details>
 
 <div class="box mistake"><span class="label">Common mistakes</span>
 <ul class="plain">
@@ -599,21 +625,43 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </div>
 
 <h3>Authenticator apps <a class="def" href="#g-auth">(what's this?)</a></h3>
-<p>An authenticator app makes a new 6-digit code every 30 seconds. When a site offers one, it shows a QR code; you scan it once.</p>
+<p>An authenticator app is a more secure alternative to getting codes by text message. Instead of a text, an app on your phone shows a 6-digit code that changes every 30 seconds. Nobody can intercept it, even if they steal your phone number.</p>
+<p><strong>When you'll come across it:</strong> in an account's security settings, as an option such as "Authenticator app" or "Set up 2-step verification with an app". You can switch any account to it yourself, even if you already get codes by text.</p>
+
+<h3>How it works</h3>
+<ol class="steps">
+  <li><strong>Set up once:</strong> the website shows a square QR code. Scan it with your phone and the account is added to your authenticator.</li>
+  <li><strong>Each time you log in:</strong> after your password, the site asks for a code. Open the app and type in the current code. On iPhone it usually fills in automatically.</li>
+  <li><strong>Save the backup codes</strong> the site gives you during set-up. Print them or keep them in your password manager. They're your spare key if you lose your phone.</li>
+</ol>
+
 <div class="box apple only-iphone"><span class="label">iPhone</span>
-<p>The <strong>Passwords</strong> app can hold these codes: scan the QR code with the iPhone camera and add it to Passwords. They're backed up with your Apple Account. Keeping passwords and codes in one place is convenient and fine for most people, but it means someone who got into that one vault would have both.</p>
+<p><strong>Use the Passwords app you already have.</strong> Point the camera at the QR code and choose to add the verification code to Passwords. Codes then fill in automatically and are backed up with your Apple Account. Google Authenticator and Microsoft Authenticator (free from the App Store) also work.</p>
 </div>
 <div class="box android only-android"><span class="label">Android</span>
-<p>Use <strong>Google Authenticator</strong> (signed in to your Google Account so codes are backed up) or <strong>Microsoft Authenticator</strong> (with cloud backup on).</p>
+<p><strong>Use Google Authenticator</strong> (free from Google Play), signed in to your Google Account so your codes are backed up. Microsoft Authenticator also works.</p>
 </div>
 
-<div class="box mistake"><span class="label">The big pitfall: losing the phone with your codes</span>
+<div class="box"><span class="label">Can't scan the QR code because it's on your phone?</span>
+<p>Under the QR code there's almost always a link such as "Can't scan it?" or "Enter key manually". It shows a long setup key: copy it, then paste it into your authenticator app instead of scanning.<span class="only-iphone"> In the Passwords app, find the account, then tap <strong>Edit › Set Up Verification Code › Enter Setup Key</strong>.</span> Or do the set-up on a computer and scan the screen with your phone.</p>
+</div>
+
+<details>
+<summary>Where to find it on some common accounts</summary>
+<div>
 <ul class="plain">
-  <li>Use an authenticator that backs up, and <strong>save the backup codes</strong> each site gives you. Print them or keep them in your password manager.</li>
-  <li>When you change phones, <strong>check your codes work on the new phone before wiping the old one</strong>. Some accounts make you set up two-factor again.</li>
-  <li><strong>Switching between iPhone and Android?</strong> Microsoft Authenticator's backup can't be restored across the two, so you'll need to set accounts up again on the new phone.</li>
+  <li><strong>Google:</strong> myaccount.google.com/security › 2-Step Verification › Authenticator</li>
+  <li><strong>Amazon:</strong> Your Account › Login &amp; security › 2-Step Verification › add an authenticator app</li>
+  <li><strong>Instagram and Facebook:</strong> Accounts Centre › Password and security › Two-factor authentication › Authentication app</li>
 </ul>
-<p class="src">Source: <a href="https://support.microsoft.com/help/bb939936-7a8d-4e88-bc43-49bc1a700a40">Microsoft: Back up your accounts in Microsoft Authenticator</a></p>
+<p>Some sites keep text messages as a backup option. That's fine.</p>
+</div>
+</details>
+
+<p><strong>Do I need one?</strong> If an account offers a <strong>passkey</strong>, use that instead: it's simpler and safer. If an account only offers text codes, that's still far better than nothing.</p>
+
+<div class="box mistake"><span class="label">Changing phones?</span>
+<p>Check your codes work on the new phone <strong>before</strong> you wipe the old one. If you switch between iPhone and Android, you may need to set each account up again.</p>
 </div>
 
 <div class="done-box"><span class="label">Done this?</span>
@@ -637,6 +685,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p>A <strong>backup</strong> is a separate copy you can restore from. <strong>Sync</strong> (like iCloud Photos or Google Photos) keeps the same thing on all your devices, so a deletion on one disappears everywhere. Sync is useful, but it isn't a second copy.</p>
 
 <h3>Do this</h3>
+<p class="src">How to do each step on your <span class="only-iphone">iPhone</span><span class="only-android">Android phone</span> is below.</p>
 <ol class="steps">
   <li><strong>Turn on automatic phone backup</strong> and check it has run recently.</li>
   <li><strong>Check you have enough cloud storage.</strong> When it's full, backups quietly stop.</li>
@@ -687,18 +736,29 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </div>
 
 <h3>Do this</h3>
+<p class="src">How to do each step on your <span class="only-iphone">iPhone</span><span class="only-android">Android phone</span> is below.</p>
 <ol class="steps">
   <li><strong>Turn on WhatsApp two-step verification:</strong> <span class="path">WhatsApp › Settings › Account › Two-step verification</span>. Choose a PIN or password that isn't your phone passcode, and add your email.</li>
   <li><strong>Never share the 6-digit WhatsApp code</strong> that arrives by text.</li>
   <li><strong>Set a PIN or password with your mobile network</strong>, so nobody can talk them into moving your number. Security expert Alex Stamos lists this among his top tips for everyone.</li>
-  <li><strong>Add a SIM PIN</strong> so a thief can't use your SIM in another phone.</li>
+  <li><strong>Optional: add a SIM PIN</strong> so a thief can't use your SIM in another phone. You'll need to type it each time your phone restarts. It matters less if your phone uses an eSIM (no physical card). The PIN with your network (step 3) is the more important of the two.</li>
 </ol>
 
-<div class="box apple only-iphone"><span class="label">iPhone: SIM PIN</span>
-<p><span class="path">Settings › Mobile Service › SIM PIN</span>. You'll need your network's default PIN (on their website or the SIM's card). Don't guess: after a few wrong tries the SIM locks, and you'll need a PUK code from your network to unlock it.</p>
+<div class="box apple only-iphone"><span class="label">iPhone: SIM PIN (optional)</span>
+<ol class="steps">
+  <li><strong>Find your PUK first</strong>, as a safety net: it's in your mobile network's app or online account (on O2, for example, under Manage SIM). Note it down.</li>
+  <li>Go to <span class="path">Settings › Mobile Service › SIM PIN</span> and switch it on. It asks for your network's <strong>default SIM PIN</strong>, not your phone passcode. This is often 0000 or 1234, but check your network's help pages rather than guessing.</li>
+  <li>Tap <strong>Change PIN</strong> and choose your own, different from your phone passcode.</li>
+</ol>
+<p>Three wrong tries locks the SIM; your PUK unlocks it.</p>
 </div>
-<div class="box android only-android"><span class="label">Android: SIM PIN</span>
-<p><span class="path">Settings › Security &amp; privacy › More security &amp; privacy › SIM lock</span> (on Samsung, search "SIM lock"). You'll need your network's default PIN. Don't guess: after a few wrong tries the SIM locks, and you'll need a PUK code from your network to unlock it.</p>
+<div class="box android only-android"><span class="label">Android: SIM PIN (optional)</span>
+<ol class="steps">
+  <li><strong>Find your PUK first</strong>, as a safety net: it's in your mobile network's app or online account (on O2, for example, under Manage SIM). Note it down.</li>
+  <li>Go to <span class="path">Settings › Security &amp; privacy › More security &amp; privacy › SIM lock</span> (on Samsung, search "SIM lock") and switch it on. It asks for your network's <strong>default SIM PIN</strong>, not your phone passcode. This is often 0000 or 1234, but check your network's help pages rather than guessing.</li>
+  <li>Choose <strong>Change SIM PIN</strong> and pick your own, different from your phone passcode.</li>
+</ol>
+<p>Three wrong tries locks the SIM; your PUK unlocks it.</p>
 </div>
 
 <details>
@@ -717,7 +777,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <ul class="cl">
   <li><label><input type="checkbox" data-id="whatsapp"><span>WhatsApp two-step verification on</span></label><button type="button" class="na-btn">Doesn't apply</button></li>
   <li><label><input type="checkbox" data-id="networkpin"><span>PIN or password set with my mobile network</span></label></li>
-  <li><label><input type="checkbox" data-id="simpin"><span>SIM PIN set</span></label></li>
+  <li><label><input type="checkbox" data-id="simpin"><span>SIM PIN set <span class="opt">(optional)</span></span></label></li>
 </ul>
 </div>
 </section>
@@ -750,7 +810,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </ul>
 
 <h3 id="safe-word">Set up a family safe word for deepfake calls</h3>
-<p>A cloned voice can sound exactly like your son, your mum or your partner, and fake video calls are getting better. A safe word is a simple check that a scammer using AI can't guess.</p>
+<p>A cloned voice can sound exactly like your child, a parent or your partner, and fake video calls are getting better. A safe word is a simple check that a scammer using AI can't guess.</p>
 <ol class="steps">
   <li><strong>Choose it together, in person.</strong> Make it memorable but not guessable: not a pet's name, birthday, street or anything that's ever been on social media. Two random words work well, like "purple teapot".</li>
   <li><strong>Never write it down online.</strong> Not in a text, an email or the family WhatsApp group.</li>
@@ -774,6 +834,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p>A safe word is an extra check, not a replacement for calling back. If anything feels wrong, hang up and call back anyway.</p>
 
 <h3>Old ways of spotting scams that no longer work</h3>
+<p><strong>Why the old warning signs don't work any more:</strong> AI can now write flawless messages in any style, clone a voice from a few seconds of audio, and make fake videos. Criminals can also fake the number you see on your phone. So a message or call that looks and sounds right proves nothing. Check through a route you already trust.</p>
 <div class="scroll">
 <table class="stack">
   <thead><tr><th scope="col">Don't rely on this</th><th scope="col">Do this instead</th></tr></thead>
@@ -933,7 +994,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <h3>If you use a laptop</h3>
 <ol class="steps">
   <li><strong>Lock it:</strong> a login password, and the screen set to lock after a few minutes. Lock it when you walk away.</li>
-  <li><strong>Check encryption is on</strong>, so nobody can read your files if it's stolen. Keep the <strong>recovery key</strong> somewhere you can find it, or you could lose your own files if something goes wrong.</li>
+  <li><strong>Turn on encryption (it may already be on).</strong> Encryption scrambles everything stored on the laptop, so a thief who takes it can't read your files without your password. When you turn it on, you're given a <strong>recovery key</strong>: a spare way in if you ever forget your password or the laptop develops a fault. You'll probably never need it, but without it you could be locked out of your own files. The simplest options are below: on a Mac, let your iCloud account unlock the disk; on Windows, the key is saved to your Microsoft account automatically.</li>
   <li><strong>Turn on automatic updates</strong> for the system and your web browser.</li>
   <li><strong>Turn on device finding.</strong></li>
   <li><strong>Back it up</strong> to an external drive as well as the cloud.</li>
@@ -945,7 +1006,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <div class="box pc"><span class="label">Mac</span>
   <ul class="plain">
     <li><strong>Lock:</strong> <span class="path">System Settings › Lock Screen</span>. Lock instantly with Control + Command + Q.</li>
-    <li><strong>Encryption:</strong> <span class="path">System Settings › Privacy &amp; Security › FileVault</span>. If you choose a recovery key rather than iCloud, store it safely away from the Mac.</li>
+    <li><strong>Encryption:</strong> <span class="path">System Settings › Privacy &amp; Security › FileVault</span>. When asked, choose to let your <strong>iCloud account</strong> unlock the disk, so there's no extra key to keep safe.</li>
     <li><strong>Updates:</strong> <span class="path">System Settings › General › Software Update</span></li>
     <li><strong>Find My Mac:</strong> <span class="path">System Settings › [your name] › iCloud</span></li>
     <li><strong>Backup:</strong> Time Machine, with an external drive.</li>
@@ -1125,7 +1186,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><label><input type="checkbox" data-id="updates" data-scope="device"><span>Automatic updates on</span></label></li>
   <li><label><input type="checkbox" data-id="whatsapp"><span>WhatsApp two-step verification</span></label><button type="button" class="na-btn">Doesn't apply</button></li>
   <li><label><input type="checkbox" data-id="networkpin"><span>PIN or password with my mobile network</span></label></li>
-  <li><label><input type="checkbox" data-id="simpin"><span>SIM PIN set</span></label></li>
+  <li><label><input type="checkbox" data-id="simpin"><span>SIM PIN set <span class="opt">(optional)</span></span></label></li>
 </ul>
 
 <div class="cl-group">Passwords and backups</div>
@@ -1210,7 +1271,6 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Search Engine</strong> (PJ Vogt), "Should I take my money out of the bank?", with Alex Stamos, November 2026. <a href="https://www.searchengine.show">searchengine.show</a></li>
   <li><strong>The Ezra Klein Show</strong>, "The 'Everywhere All at Once' Cybersecurity Crisis", with Nicole Perlroth, November 2026.</li>
 </ul>
-<p>Where this guide gives a recommendation without a source, it's Greg's practical suggestion based on the official guidance above.</p>
 </section>
 
 <footer>
