@@ -37,7 +37,7 @@ header.hero .inner { max-width: 720px; margin: 0 auto; }
 .wordmark { font: 800 clamp(2.6rem, 9vw, 3.6rem)/1 var(--sans); letter-spacing: -0.035em; color: var(--orange-on-green); margin: 0 0 18px; }
 header.hero p { font-size: 1.15rem; margin: 0 0 10px; max-width: 34em; }
 header.hero .small { font: 500 0.85rem/1.4 var(--sans); opacity: 0.8; margin-top: 16px; }
-.switch-bar { position: sticky; top: 0; z-index: 10; background: rgba(250,248,243,0.97); border-bottom: 1px solid var(--rule); padding: 8px 22px; font-family: var(--sans); }
+.switch-bar { position: sticky; top: 0; z-index: 10; background: rgb(250,248,243); border-bottom: 1px solid var(--rule); padding: 8px 22px; font-family: var(--sans); }
 .switch-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .switch-inner .lbl { font-size: 0.85rem; color: var(--muted); }
 .seg { display: inline-flex; border: 1.5px solid var(--green); border-radius: 6px; overflow: hidden; }
@@ -255,10 +255,20 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
   </div>
 </header>
 
+<div class="switch-bar">
+  <div class="switch-inner">
+    <span class="lbl">Steps for:</span>
+    <div class="seg" role="group" aria-label="Choose your phone">
+      <button type="button" data-os="iphone" aria-pressed="false">iPhone</button>
+      <button type="button" data-os="android" aria-pressed="false">Android</button>
+    </div>
+    <a class="sos-link" href="#wrong">Something gone wrong?</a>
+  </div>
+</div>
+
 <main class="wrap" id="main">
 
 <p class="nojs-note" style="margin-top:16px">Showing steps for both iPhone and Android.</p>
-<p class="switch">Steps shown for <b class="os-name">iPhone</b> · <a href="#" class="os-toggle">Switch to Android</a></p>
 
 <section class="intro" id="intro">
 <h2>Why I made this</h2>
@@ -1283,7 +1293,7 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
   const NA_KEY = "pas-guide-na-v1";
   const REV_KEY = "pas-guide-reviewed";
   const body = document.body;
-  const osButtons = [];
+  const osButtons = Array.from(document.querySelectorAll(".seg button"));
   const osToggles = Array.from(document.querySelectorAll(".os-toggle"));
   const osName = document.querySelector(".os-name");
 
@@ -1343,10 +1353,12 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
     body.classList.add("os-" + os);
     if (osName) osName.textContent = os === "iphone" ? "iPhone" : "Android";
     osToggles.forEach(t => { t.textContent = t.classList.contains("os-mini") ? (os === "iphone" ? "Using Android?" : "Using an iPhone?") : (os === "iphone" ? "Switch to Android" : "Switch to iPhone"); });
+    osButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
     store.set(OS_KEY, os);
     render();
   };
 
+  osButtons.forEach(b => b.addEventListener("click", () => setOS(b.dataset.os)));
   osToggles.forEach(t => t.addEventListener("click", (e) => { e.preventDefault(); setOS(os === "iphone" ? "android" : "iphone"); }));
   window.addEventListener("hashchange", () => {
     const h = (location.hash || "").replace("#", "");
