@@ -15,7 +15,7 @@
 /* Fonts: Schibsted Grotesk and Source Serif 4, both SIL Open Font License, embedded so no third-party requests are made. */
 :root {
   --ink: #1f231e; --muted: #5d6259; --bg: #faf8f3; --rule: #ddd8cc;
-  --green: #425041; --green-soft: #eceee7; --orange: #DA5528; --orange-text: #A93E15; --orange-on-green: #F28A57;
+  --green: #3e5140; --green-soft: #eceee7; --orange: #e8490f; --orange-text: #A93E15; --orange-on-green: #e8490f;
   --cream: #F3EFE6; --sos: #b3261e;
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -176,61 +176,125 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   body.print-kit header.hero, body.print-todo header.hero { display: none; }
 }
 
+
+/* New look */
+header.hero .inner, .topline { max-width: 676px; }
+.topline { max-width: 720px; margin: 0 auto; display: flex; justify-content: flex-end; font: 600 0.85rem var(--sans); }
+.topline a { color: var(--cream); opacity: 0.8; text-decoration: none; }
+header.hero { padding: 22px 22px 52px; border-bottom: 0; }
+header.hero .inner { margin-top: 40px; }
+.wordmark { font-size: clamp(2.8rem, 11vw, 4.2rem); line-height: 0.95; letter-spacing: -0.04em; text-transform: lowercase; }
+header.hero p { font-size: 1.2rem; }
+.switch { font: 500 0.92rem var(--sans); color: var(--muted); padding: 14px 0; border-bottom: 1px solid var(--rule); margin: 0; }
+.switch b { color: var(--ink); }
+.switch a { font-weight: 700; margin-left: 4px; }
+body:not(.os-iphone):not(.os-android) .switch, body:not(.os-iphone):not(.os-android) .os-mini { display: none; }
+.os-mini { font: 600 0.8rem var(--sans); color: var(--green); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+.intro { margin: 40px 0 8px; }
+section.intro > h2:first-child { border-top: 0; padding-top: 0; }
+.intro h2 { font: 700 0.9rem var(--sans); color: var(--orange); margin: 0 0 10px; border: 0; padding: 0; letter-spacing: 0.01em; }
+.intro p { font-size: 1.18rem; line-height: 1.6; }
+.icon-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 44px 0 12px; text-align: center; }
+.icon-nav a { text-decoration: none; color: var(--ink); font: 700 0.9rem/1.25 var(--sans); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 10px 4px; min-height: 44px; }
+.icon-nav a:hover { color: var(--orange-text); }
+.icon-nav .ic { width: 44px; height: 44px; }
+.icon-nav small { font-weight: 500; color: var(--muted); font-size: 0.8rem; }
+ol.plan a::before { content: none; }
+ol.plan a { display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center; }
+ol.plan .ic { width: 26px; height: 26px; }
+ol.plan { border-top: 1px solid var(--ink); }
+.sos-line { margin: 28px 0 0; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font: 600 0.95rem var(--sans); }
+.sos-line a { color: var(--sos); }
+.about { margin-top: 40px; font-size: 0.95rem; color: var(--muted); }
+.about p { color: var(--muted); }
+h2 .num { display: flex; align-items: center; gap: 12px; }
+h2 .num .ic { width: 34px; height: 34px; }
+/* quieter notes: no borders, just a label */
+.box { border-left: 0; padding: 0; }
+.box .label { color: var(--orange-text); font-size: 0.9rem; }
+.box.mistake .label { color: var(--orange-text); }
+.apple, .android, .pc { padding: 18px 20px; }
+.alert { padding: 18px 20px; }
+/* pull quotes */
+blockquote.pull { margin: 36px 0; padding: 0; border: 0; }
+blockquote.pull p { font: 700 clamp(1.35rem, 4.5vw, 1.7rem)/1.3 var(--sans); letter-spacing: -0.015em; color: var(--green); margin: 0 0 10px; text-wrap: balance; }
+blockquote.pull p::before { content: "\201C"; color: var(--orange); }
+blockquote.pull p::after { content: "\201D"; color: var(--orange); }
+blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); font-style: normal; display: block; }
+/* sign-in strength scale */
+.scale-end { font: 700 0.8rem var(--sans); letter-spacing: 0.02em; margin: 16px 0 6px; }
+.scale-end.strong { color: var(--good, #2d6a3e); }
+.scale-end.weak { color: var(--sos); margin: 6px 0 16px; }
+.ladder { position: relative; padding-left: 18px; margin: 0; }
+.ladder::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 6px; border-radius: 3px; background: linear-gradient(to bottom, #2d6a3e, #86b36b, #d9a400, #e08a3c, var(--sos)); }
+/* myth / reality */
+.myths { margin: 18px 0 24px; border-top: 1px solid var(--ink); }
+.myth-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; padding: 14px 0; border-bottom: 1px solid var(--rule); font: 0.95rem/1.45 var(--sans); }
+.myth-row .k { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 3px; }
+.myth .k { color: var(--sos); }
+.reality .k { color: #2d6a3e; }
+.myth { color: var(--muted); }
+.myth .mt { text-decoration: line-through; text-decoration-color: rgba(179,38,30,0.5); }
+.myth .k { text-decoration: none; display: block; }
+@media (max-width: 520px) { .myth-row { grid-template-columns: 1fr; gap: 6px; } .icon-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.done-link { font: 600 0.9rem var(--sans); margin: 28px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); }
+.done-link a { text-decoration: none; }
+.done-link a::after { content: " \2192"; }
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hero">
+  <div class="topline"><a href="https://gregharris.co.uk">gregharris.co.uk</a></div>
   <div class="inner">
-    <h1 class="wordmark">Digital Workout</h1>
-    <p>Strengthen your digital security with a few simple exercises. Protect your money, your memories and the people you care about. No technical knowledge needed.</p>
+    <h1 class="wordmark">digital<br>workout</h1>
+    <p>A few simple exercises to strengthen your digital security, put together for friends and family.</p>
     <p class="small">General advice that applies almost anywhere, with some steps specific to the UK.</p>
   </div>
 </header>
 
-<div class="switch-bar">
-  <div class="switch-inner">
-    <span class="lbl">Steps for:</span>
-    <div class="seg" role="group" aria-label="Choose your phone">
-      <button type="button" data-os="iphone" aria-pressed="false">iPhone</button>
-      <button type="button" data-os="android" aria-pressed="false">Android</button>
-    </div>
-    <a class="sos-link" href="#wrong">Something gone wrong?</a>
-  </div>
-</div>
-
 <main class="wrap" id="main">
 
 <p class="nojs-note" style="margin-top:16px">Showing steps for both iPhone and Android.</p>
-<section class="about" id="about">
-<h2 class="about-h">About this guide</h2>
-<p>This guide is general advice based on official sources, written to help friends and family. Everyone's situation is different, so check each step suits you before acting on it. No guide can make you completely safe, but these steps make you a much harder target. Phone settings and menus change with software updates, so if a step doesn't match your phone, search for the setting in your phone's Settings app or check the official guides linked.</p>
-<p>It's mostly about phones and online accounts, because that's where most problems start, with a shorter section on laptops and home devices. Use the iPhone / Android switch at the top to see the steps for your phone.<span class="only-android"> <strong>A note for Android users:</strong> Greg uses Apple devices, so the Android steps are based on Google's own guides and haven't been tested as thoroughly as the iPhone ones. If something doesn't match your phone, search for the setting in Settings or check Google's help pages.</span> Digital Workout is put together by Greg. Last checked: December 2026.</p>
+<p class="switch">Steps shown for <b class="os-name">iPhone</b> · <a href="#" class="os-toggle">Switch to Android</a></p>
+
+<section class="intro" id="intro">
+<h2>Why I made this</h2>
+<p>Ever since reading about people who've had their phones stolen, then spent months in administrative, logistical and emotional hell getting everything back, and hearing about smart friends being caught out by increasingly sophisticated fraudsters, I've been reading up on personal digital security and putting what I've learned into practice.</p>
+<p>Some of these steps add a little friction. It's nothing compared with the downside of a stolen phone.</p>
+<p>This is a collection of the tips I've found most useful, with an explanation of what each one is and why it matters, to help keep the risks to a minimum. Start with the warm-up below; you don't need to do everything at once. Feedback and suggestions <a href="mailto:security@gregharris.co.uk?subject=Digital%20Workout%20feedback">welcome</a>.</p>
 </section>
 
-<h2 class="about-h" style="margin-top:36px">Where do you want to start?</h2>
-<ol class="start-nav" aria-label="Where to start">
-  <li><a href="#start"><span class="n">→</span><strong>Warm up</strong><span class="d">The six essentials. Start with 15 minutes.</span></a></li>
-  <li><a href="#glossary"><span class="n">→</span><strong>Key terms</strong><span class="d">Passkeys, two-factor and other jargon, explained. Opens the glossary.</span></a></li>
-  <li class="sos"><a href="#wrong"><span class="n">!</span><strong>Something gone wrong?</strong><span class="d">Lost phone, hacked account or think you've been scammed.</span></a></li>
-  <li><a href="#checklist"><span class="n">→</span><strong>Your progress</strong><span class="d"><span class="mini-progress">0 done</span>. Build strength at your own pace.</span></a></li>
-</ol>
+<nav class="icon-nav" aria-label="Where to start">
+  <a href="#start"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="4" y="6" width="4" height="12" rx="1.2"/><rect x="8" y="11" width="8" height="2"/><rect x="16" y="6" width="4" height="12" rx="1.2"/><rect x="20" y="9" width="3" height="6" rx="1"/></svg>Warm up</a>
+  <a href="#glossary"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M5 2h12a2 2 0 0 1 2 2v14H6.5a1.5 1.5 0 0 0 0 3H19v1H6.5A3.5 3.5 0 0 1 3 18.5V4a2 2 0 0 1 2-2z"/><rect x="7" y="5" width="9" height="2.4" fill="#faf8f3"/></svg>Key terms</a>
+  <a href="#wrong"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 2 1 21h22L12 2z"/><rect x="11" y="9" width="2" height="6" fill="#faf8f3"/><rect x="11" y="16.5" width="2" height="2" fill="#faf8f3"/></svg>Something gone wrong?</a>
+  <a href="#checklist"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>Your progress<small class="mini-progress">0 done</small></a>
+</nav>
 
 <!-- START HERE -->
 <section id="start">
 <h2>Warm up: the six essentials</h2>
-<p>Like any workout, the basics do most of the work. If you only do six things, do these. Each one links to the steps, and you can tick things off as you go.</p>
+<p>Like any workout, the basics do most of the work. If you only do six things, do these.</p>
 <ol class="plan">
-  <li><a href="#phone"><span class="t">Lock your phone properly</span><span class="m">10 min</span></a></li>
-  <li><a href="#account"><span class="t">Secure your <span class="only-iphone">Apple</span><span class="only-android">Google</span> account</span><span class="m">10 min</span></a></li>
-  <li><a href="#email"><span class="t">Secure your email</span><span class="m">10 min</span></a></li>
-  <li><a href="#updates"><span class="t">Turn on automatic updates</span><span class="m">5 min</span></a></li>
-  <li><a href="#backups"><span class="t">Check your backups</span><span class="m">15 min</span></a></li>
-  <li><a href="#scams"><span class="t">Agree a family safe word and how to check requests for money</span><span class="m">One chat</span></a></li>
+  <li><a href="#phone"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="6" y="1" width="12" height="22" rx="2.5"/><rect x="8" y="4" width="8" height="14" fill="#faf8f3"/><circle cx="12" cy="20.3" r="1.1" fill="#faf8f3"/></svg><span class="t">Lock your phone properly</span><span class="m">10 min</span></a></li>
+  <li><a href="#account"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><circle cx="7" cy="12" r="5"/><circle cx="7" cy="12" r="2" fill="#faf8f3"/><rect x="11" y="10.8" width="11" height="2.4"/><rect x="17" y="13" width="2.2" height="4"/><rect x="20" y="13" width="2" height="3"/></svg><span class="t">Secure your <span class="only-iphone">Apple</span><span class="only-android">Google</span> account</span><span class="m">10 min</span></a></li>
+  <li><a href="#email"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6.5 12 13l9-6.5" fill="none" stroke="#faf8f3" stroke-width="1.8"/></svg><span class="t">Secure your email</span><span class="m">10 min</span></a></li>
+  <li><a href="#updates"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 4a8 8 0 0 1 7.4 5H22l-3.5 4.5L15 9h2.2A6 6 0 0 0 6.2 10.5L4.3 9.8A8 8 0 0 1 12 4z"/><path d="M12 20a8 8 0 0 1-7.4-5H2l3.5-4.5L9 15H6.8a6 6 0 0 0 11 1.5l1.9.7A8 8 0 0 1 12 20z"/></svg><span class="t">Turn on automatic updates</span><span class="m">5 min</span></a></li>
+  <li><a href="#backups"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 9.5a4.75 4.75 0 0 1-.5 9.5H7z"/></svg><span class="t">Check your backups</span><span class="m">15 min</span></a></li>
+  <li><a href="#scams"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="6" y="7" width="12" height="1.8" fill="#faf8f3"/><rect x="6" y="11" width="8" height="1.8" fill="#faf8f3"/></svg><span class="t">Agree a family safe word and how to check requests for money</span><span class="m">One chat</span></a></li>
 </ol>
 <p>Then try this: <strong>imagine your phone disappeared right now.</strong> Could you get into your email, reach your money and contact your family? If the answer is "not sure", the warm-up and the <a href="#kit">digital emergency kit</a> will fix that.</p>
 <p>You don't need to do everything at once. A little regularly beats a lot once: work through a section at a time, then come back for a five-minute check-up every few months to stay in shape.</p>
+</section>
+
+<p class="sos-line">Lost your phone, been hacked or think you've been scammed? <a href="#wrong">Go straight to help</a></p>
+<section class="about" id="about">
+<h2 class="about-h">About this guide</h2>
+<p>This guide is general advice based on official sources, written to help friends and family. Everyone's situation is different, so check each step suits you before acting on it. No guide can make you completely safe, but these steps make you a much harder target. Phone settings and menus change with software updates, so if a step doesn't match your phone, search for the setting in your phone's Settings app or check the official guides linked.</p>
+<p>It's mostly about phones and online accounts, because that's where most problems start, with a shorter section on laptops and home devices. Use the iPhone / Android switch at the top to see the steps for your phone.<span class="only-android"> <strong>A note for Android users:</strong> Greg uses Apple devices, so the Android steps are based on Google's own guides and haven't been tested as thoroughly as the iPhone ones. If something doesn't match your phone, search for the setting in Settings or check Google's help pages.</span> Digital Workout is put together by Greg. Last checked: December 2026.</p>
 </section>
 
 <details class="glossary" id="glossary">
@@ -308,7 +372,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <!-- 1 -->
 <section id="threats">
-<h2><span class="num">1</span>What you're protecting against</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 1 21 4.5v6.3c0 5.6-3.8 10.4-9 12.2-5.2-1.8-9-6.6-9-12.2V4.5L12 1z"/></svg>1</span>What you're protecting against</h2>
 <p>The real risks are usually ordinary rather than dramatic:</p>
 <ul class="plain">
   <li><strong>Phone theft.</strong> Someone watches you type your passcode, then snatches the phone. Or grabs it while it's unlocked in your hand. It happens a lot in busy cities like London.</li>
@@ -323,7 +387,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <!-- 2 -->
 <section id="phone">
-<h2><span class="num">2</span>Lock your phone properly</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="6" y="1" width="12" height="22" rx="2.5"/><rect x="8" y="4" width="8" height="14" fill="#faf8f3"/><circle cx="12" cy="20.3" r="1.1" fill="#faf8f3"/></svg>2</span>Lock your phone properly</h2>
 <div class="meta"><span class="tag today">Do today</span><span class="tag">10 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -341,7 +405,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Turn on the anti-theft protection</strong> (below). It's one of the most important settings in this guide.</li>
 </ol>
 
-<div class="box apple only-iphone"><span class="label">iPhone</span>
+<div class="box apple only-iphone"><span class="label"><span class="lt">iPhone</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ul class="plain">
   <li><strong>Passcode and Face ID:</strong> <span class="path">Settings › Face ID &amp; Passcode</span>. Passcode Options lets you choose a longer code.</li>
   <li><strong>Auto-lock:</strong> <span class="path">Settings › Display &amp; Brightness › Auto-Lock</span></li>
@@ -353,7 +417,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p class="src">Source: <a href="https://support.apple.com/120340">Apple: About Stolen Device Protection</a></p>
 </div>
 
-<div class="box android only-android"><span class="label">Android</span>
+<div class="box android only-android"><span class="label"><span class="lt">Android</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <p>These are the steps on standard Android, such as Google Pixel. <strong>Samsung and other makers name some menus differently</strong>: if you can't find a setting, search for it in the Settings app.</p>
 <ul class="plain">
   <li><strong>Screen lock and fingerprint:</strong> <span class="path">Settings › Security &amp; privacy › Device unlock</span></li>
@@ -384,18 +448,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p>Keeping an easy passcode because "face unlock does the work anyway". When face unlock fails, you end up typing that easy code in public. Make the passcode strong and let face or fingerprint unlock make it painless.</p>
 </div>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="passcode" data-scope="device"><span>Strong passcode, face or fingerprint unlock, auto-lock</span></label></li>
-  <li><label><input type="checkbox" data-id="previews" data-scope="device"><span>Lock-screen previews hidden</span></label></li>
-  <li><label><input type="checkbox" data-id="theft" data-scope="device"><span><span class="only-iphone">Stolen Device Protection</span><span class="only-android">Theft protection and Find Hub</span> on</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 3 -->
 <section id="account">
-<h2><span class="num">3</span>Your <span class="only-iphone">Apple</span><span class="only-android">Google</span> account: the master key</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><circle cx="7" cy="12" r="5"/><circle cx="7" cy="12" r="2" fill="#faf8f3"/><rect x="11" y="10.8" width="11" height="2.4"/><rect x="17" y="13" width="2.2" height="4"/><rect x="20" y="13" width="2" height="3"/></svg>3</span>Your <span class="only-iphone">Apple</span><span class="only-android">Google</span> account: the master key</h2>
 <div class="meta"><span class="tag today">Do today</span><span class="tag">10 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -412,7 +470,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Set up someone who can help you get back in</strong> if you're locked out.</li>
 </ol>
 
-<div class="box apple only-iphone"><span class="label">iPhone</span>
+<div class="box apple only-iphone"><span class="label"><span class="lt">iPhone</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ul class="plain">
   <li><strong>Password, two-factor and trusted numbers:</strong> <span class="path">Settings › [your name] › Sign-In &amp; Security</span></li>
   <li><strong>Signed-in devices:</strong> <span class="path">Settings › [your name]</span>, then scroll down</li>
@@ -422,7 +480,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p class="src">Source: <a href="https://support.apple.com/102641">Apple: Set up a recovery contact</a></p>
 </div>
 
-<div class="box android only-android"><span class="label">Android / Google</span>
+<div class="box android only-android"><span class="label"><span class="lt">Android / Google</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ul class="plain">
   <li>Run Google's <a href="https://myaccount.google.com/security-checkup">Security Checkup</a>. It covers recovery details, signed-in devices, third-party access and two-factor in one go.</li>
   <li>Make sure your <strong>recovery phone and recovery email</strong> are current. A trusted family member's email is a reasonable recovery email.</li>
@@ -433,22 +491,18 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p>The only recovery number on the account is the phone that just got stolen. A second number or a trusted person fixes this.</p>
 </div>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="acct" data-scope="device"><span>Strong unique password, two-factor on, old devices removed</span></label></li>
-  <li><label><input type="checkbox" data-id="recovery" data-scope="device"><span><span class="only-iphone">Recovery Contact added and trusted numbers checked</span><span class="only-android">Recovery phone and email up to date</span></span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 4 -->
 <section id="email">
-<h2><span class="num">4</span>Your email, and checking you haven't been hacked</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6.5 12 13l9-6.5" fill="none" stroke="#faf8f3" stroke-width="1.8"/></svg>4</span>Your email, and checking you haven't been hacked</h2>
 <div class="meta"><span class="tag today">Do today</span><span class="tag">10 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
-<p>Almost every "forgot password?" link sends a reset to your email. Someone in your email can reset your other accounts. Security experts consistently call it the most important account you have.</p>
+<p>Almost every "forgot password?" link sends a reset to your email. Someone in your email can reset your other accounts.</p>
 </div>
+<blockquote class="pull"><p>Your email is the most important account in your life</p><cite>Alex Stamos, security expert and former head of security at Facebook and Yahoo, on the Search Engine podcast</cite></blockquote>
 
 <h3>Do this</h3>
 <ol class="steps">
@@ -466,17 +520,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </ul>
 <p>If you spot any of these, go to <a href="#wrong">If something goes wrong</a>.</p>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="email2"><span>Email has a unique password, two-factor and current recovery details</span></label></li>
-  <li><label><input type="checkbox" data-id="hibp"><span>Checked my email address on Have I Been Pwned</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 5 -->
 <section id="updates">
-<h2><span class="num">5</span>Keep your phone and apps updated</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 4a8 8 0 0 1 7.4 5H22l-3.5 4.5L15 9h2.2A6 6 0 0 0 6.2 10.5L4.3 9.8A8 8 0 0 1 12 4z"/><path d="M12 20a8 8 0 0 1-7.4-5H2l3.5-4.5L9 15H6.8a6 6 0 0 0 11 1.5l1.9.7A8 8 0 0 1 12 20z"/></svg>5</span>Keep your phone and apps updated</h2>
 <div class="meta"><span class="tag today">Do today</span><span class="tag">5 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -487,13 +536,13 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Restart your phone now and again</strong>; some updates only finish after a restart.</li>
   <li><strong>If your phone no longer gets updates</strong>, it's time to replace it, especially if you bank on it.</li>
 </ol>
-<div class="box apple only-iphone"><span class="label">iPhone</span>
+<div class="box apple only-iphone"><span class="label"><span class="lt">iPhone</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ul class="plain">
   <li><span class="path">Settings › General › Software Update › Automatic Updates</span></li>
   <li><span class="path">Settings › App Store › App Updates</span></li>
 </ul>
 </div>
-<div class="box android only-android"><span class="label">Android</span>
+<div class="box android only-android"><span class="label"><span class="lt">Android</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ul class="plain">
   <li><span class="path">Settings › System › Software updates</span></li>
   <li>Play Store › your profile picture › Settings › Network preferences › Auto-update apps</li>
@@ -507,16 +556,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Close accounts you no longer use</strong>, like old shopping sites. Find them in your password manager, or by searching your inbox for "verify your email" or "registration confirmed". Every account you close is one fewer that can be breached.</li>
 </ul>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="updates" data-scope="device"><span>Automatic updates on for phone and apps</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 6 -->
 <section id="passwords">
-<h2><span class="num">6</span>Password managers</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#e8490f" stroke-width="2.4"/><rect x="4" y="10" width="16" height="12" rx="2"/><rect x="11" y="14" width="2" height="4" fill="#faf8f3"/></svg>6</span>Password managers</h2>
 <div class="meta"><span class="tag weekend">This weekend</span><span class="tag">30 minutes to start, then gradually</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -543,10 +588,10 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Gradually work through the rest</strong>, changing each one the next time you log in.</li>
 </ol>
 
-<div class="box apple only-iphone"><span class="label">iPhone</span>
+<div class="box apple only-iphone"><span class="label"><span class="lt">iPhone</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <p>Open the <strong>Passwords</strong> app (iOS 18 and later) and tap <strong>Security</strong>. Make sure <strong>Detect Compromised Passwords</strong> is on.</p>
 </div>
-<div class="box android only-android"><span class="label">Android</span>
+<div class="box android only-android"><span class="label"><span class="lt">Android</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <p><span class="path">Settings › Google › Autofill › Google Password Manager</span>, or <a href="https://passwords.google.com">passwords.google.com</a>. Run <strong>Password Checkup</strong>.</p>
 </div>
 
@@ -586,17 +631,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </ul>
 </div>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="pwm"><span>Password manager set up and warnings reviewed</span></label></li>
-  <li><label><input type="checkbox" data-id="top"><span>Important accounts have new unique passwords</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 7 -->
 <section id="signin">
-<h2><span class="num">7</span>Passkeys, two-factor and authenticator apps</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 1 21 4.5v6.3c0 5.6-3.8 10.4-9 12.2-5.2-1.8-9-6.6-9-12.2V4.5L12 1z"/><path d="M7.5 12l3 3 6-6" fill="none" stroke="#faf8f3" stroke-width="2.2"/></svg>7</span>Passkeys, two-factor and authenticator apps</h2>
 <div class="meta"><span class="tag weekend">This weekend</span><span class="tag">20 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -604,6 +644,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </div>
 
 <h3>How securely are you signing in?</h3>
+<p class="scale-end strong">Strongest</p>
 <ul class="ladder">
   <li class="l1"><strong>Passkey or physical security key.</strong> Resistant to phishing, because it only works on the real website. Use one wherever offered.</li>
   <li class="l2"><strong>Password plus authenticator app code.</strong> Strong, but a code can still be tricked out of you on a fake site.</li>
@@ -612,6 +653,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li class="l5"><strong>Strong, unique password only.</strong> Less protection if that password is stolen.</li>
   <li class="l6"><strong>Weak or reused password.</strong> The ones to replace first.</li>
 </ul>
+<p class="scale-end weak">Weakest</p>
 <p class="src">An illustrative order, not a precise rating.</p>
 
 <h3>Which accounts first</h3>
@@ -635,10 +677,10 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Save the backup codes</strong> the site gives you during set-up. Print them or keep them in your password manager. They're your spare key if you lose your phone.</li>
 </ol>
 
-<div class="box apple only-iphone"><span class="label">iPhone</span>
+<div class="box apple only-iphone"><span class="label"><span class="lt">iPhone</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <p><strong>Use the Passwords app you already have.</strong> Point the camera at the QR code and choose to add the verification code to Passwords. Codes then fill in automatically and are backed up with your Apple Account. Google Authenticator and Microsoft Authenticator (free from the App Store) also work.</p>
 </div>
-<div class="box android only-android"><span class="label">Android</span>
+<div class="box android only-android"><span class="label"><span class="lt">Android</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <p><strong>Use Google Authenticator</strong> (free from Google Play), signed in to your Google Account so your codes are backed up. Microsoft Authenticator also works.</p>
 </div>
 
@@ -664,22 +706,18 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p>Check your codes work on the new phone <strong>before</strong> you wipe the old one. If you switch between iPhone and Android, you may need to set each account up again.</p>
 </div>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="2fa"><span>Passkeys or two-factor on my important accounts</span></label></li>
-  <li><label><input type="checkbox" data-id="codes"><span>Backup codes saved somewhere safe</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 8 -->
 <section id="backups">
-<h2><span class="num">8</span>Backups: protect what you'd hate to lose</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M7 19a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 9.5a4.75 4.75 0 0 1-.5 9.5H7z"/></svg>8</span>Backups: protect what you'd hate to lose</h2>
 <div class="meta"><span class="tag weekend">This weekend</span><span class="tag">20 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
-<p>Phones get lost, stolen and broken, and accounts get locked or hacked. Nicole Perlroth, a former New York Times cybersecurity reporter, puts it simply: work out what's most precious to you and protect that. For her, it was her children's baby photos, so she backed them up.</p>
+<p>Phones get lost, stolen and broken, and accounts get locked or hacked.</p>
 </div>
+<blockquote class="pull"><p>What is the thing that is most precious to you? Identify it and harden it.</p><cite>Nicole Perlroth, former New York Times cybersecurity reporter, on The Ezra Klein Show. For her, it was her children's baby photos, so she backed them up.</cite></blockquote>
 
 <h3>Backup and sync are different <a class="def" href="#g-backup">(more)</a></h3>
 <p>A <strong>backup</strong> is a separate copy you can restore from. <strong>Sync</strong> (like iCloud Photos or Google Photos) keeps the same thing on all your devices, so a deletion on one disappears everywhere. Sync is useful, but it isn't a second copy.</p>
@@ -696,7 +734,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Now and again, open a few files from the backup</strong> to check it actually works.</li>
 </ol>
 
-<div class="box apple only-iphone"><span class="label">iPhone</span>
+<div class="box apple only-iphone"><span class="label"><span class="lt">iPhone</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ul class="plain">
   <li><strong>Backup:</strong> <span class="path">Settings › [your name] › iCloud › iCloud Backup</span>. Check the last successful backup date.</li>
   <li><strong>Important:</strong> if <strong>iCloud Photos</strong> is on, your photos are <em>not</em> in your iCloud Backup, because they're already synced to iCloud. So an iCloud Backup alone doesn't give you a separate copy of your photos.</li>
@@ -704,7 +742,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </ul>
 </div>
 
-<div class="box android only-android"><span class="label">Android</span>
+<div class="box android only-android"><span class="label"><span class="lt">Android</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ul class="plain">
   <li><strong>Backup:</strong> <span class="path">Settings › System › Backup</span> (or search "Backup" in Settings). Check when it last ran.</li>
   <li><strong>Photos:</strong> in Google Photos, check backup is on and set to <strong>Original quality</strong> if you want full-resolution copies.</li>
@@ -718,17 +756,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <div><p>For files you could never replace, keep <strong>three</strong> copies, on <strong>two</strong> different kinds of storage (say, your computer and an external drive), with <strong>one</strong> somewhere else (the cloud, or a drive kept at a relative's).</p></div>
 </details>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="phonebackup" data-scope="device"><span>Phone backup on and recent, with enough storage</span></label></li>
-  <li><label><input type="checkbox" data-id="photos2"><span>Separate copy of my most precious photos made and checked</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 9 -->
 <section id="whatsapp">
-<h2><span class="num">9</span>WhatsApp and your phone number</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="6" y="7" width="12" height="1.8" fill="#faf8f3"/><rect x="6" y="11" width="8" height="1.8" fill="#faf8f3"/></svg>9</span>WhatsApp and your phone number</h2>
 <div class="meta"><span class="tag today">Do today</span><span class="tag">10 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -744,7 +777,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Optional: add a SIM PIN</strong> so a thief can't use your SIM in another phone. You'll need to type it each time your phone restarts. It matters less if your phone uses an eSIM (no physical card). The PIN with your network (step 3) is the more important of the two.</li>
 </ol>
 
-<div class="box apple only-iphone"><span class="label">iPhone: SIM PIN (optional)</span>
+<div class="box apple only-iphone"><span class="label"><span class="lt">iPhone: SIM PIN (optional)</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ol class="steps">
   <li><strong>Find your PUK first</strong>, as a safety net: it's in your mobile network's app or online account (on O2, for example, under Manage SIM). Note it down.</li>
   <li>Go to <span class="path">Settings › Mobile Service › SIM PIN</span> and switch it on. It asks for your network's <strong>default SIM PIN</strong>, not your phone passcode. This is often 0000 or 1234, but check your network's help pages rather than guessing.</li>
@@ -752,7 +785,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </ol>
 <p>Three wrong tries locks the SIM; your PUK unlocks it.</p>
 </div>
-<div class="box android only-android"><span class="label">Android: SIM PIN (optional)</span>
+<div class="box android only-android"><span class="label"><span class="lt">Android: SIM PIN (optional)</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <ol class="steps">
   <li><strong>Find your PUK first</strong>, as a safety net: it's in your mobile network's app or online account (on O2, for example, under Manage SIM). Note it down.</li>
   <li>Go to <span class="path">Settings › Security &amp; privacy › More security &amp; privacy › SIM lock</span> (on Samsung, search "SIM lock") and switch it on. It asks for your network's <strong>default SIM PIN</strong>, not your phone passcode. This is often 0000 or 1234, but check your network's help pages rather than guessing.</li>
@@ -773,18 +806,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 </div>
 </details>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="whatsapp"><span>WhatsApp two-step verification on</span></label><button type="button" class="na-btn">Doesn't apply</button></li>
-  <li><label><input type="checkbox" data-id="networkpin"><span>PIN or password set with my mobile network</span></label></li>
-  <li><label><input type="checkbox" data-id="simpin"><span>SIM PIN set <span class="opt">(optional)</span></span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 10 -->
 <section id="scams">
-<h2><span class="num">10</span>Scams: Stop, Challenge, Protect</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 2 1 21h22L12 2z"/><rect x="11" y="9" width="2" height="6" fill="#faf8f3"/><rect x="11" y="16.5" width="2" height="2" fill="#faf8f3"/></svg>10</span>Scams: Stop, Challenge, Protect</h2>
 <div class="meta"><span class="tag later">Family conversation</span><span class="tag">One chat</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -835,19 +862,14 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <h3>Old ways of spotting scams that no longer work</h3>
 <p><strong>Why the old warning signs don't work any more:</strong> AI can now write flawless messages in any style, clone a voice from a few seconds of audio, and make fake videos. Criminals can also fake the number you see on your phone. So a message or call that looks and sounds right proves nothing. Check through a route you already trust.</p>
-<div class="scroll">
-<table class="stack">
-  <thead><tr><th scope="col">Don't rely on this</th><th scope="col">Do this instead</th></tr></thead>
-  <tbody>
-  <tr><th scope="row">Bad spelling or grammar</th><td data-l="Instead">AI writes flawless messages. Check independently.</td></tr>
-  <tr><th scope="row">Recognising someone's voice</th><td data-l="Instead">Voices can be cloned. Call them back on the number you know.</td></tr>
-  <tr><th scope="row">The caller's number looks right</th><td data-l="Instead">Numbers can be faked. Hang up and call back.</td></tr>
-  <tr><th scope="row">The sender's email address looks right</th><td data-l="Instead">Addresses can be faked and real accounts hacked. Don't act on the message; go to the website or app yourself.</td></tr>
-  <tr><th scope="row">A padlock in the browser</th><td data-l="Instead">Fake sites have padlocks too. Type the address yourself or use the official app.</td></tr>
-  <tr><th scope="row">Good online reviews</th><td data-l="Instead">Reviews can be faked. Look for independent evidence.</td></tr>
-  <tr><th scope="row">A registered company</th><td data-l="Instead">Registration doesn't prove a business is honest.</td></tr>
-  </tbody>
-</table>
+<div class="myths">
+  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">Bad spelling or grammar</span></div><div class="reality"><span class="k">Do this instead</span>AI writes flawless messages. Check independently.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">Recognising someone's voice</span></div><div class="reality"><span class="k">Do this instead</span>Voices can be cloned. Call them back on the number you know.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">The caller's number looks right</span></div><div class="reality"><span class="k">Do this instead</span>Numbers can be faked. Hang up and call back.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">The sender's email address looks right</span></div><div class="reality"><span class="k">Do this instead</span>Addresses can be faked and real accounts hacked. Don't act on the message; go to the website or app yourself.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">A padlock in the browser</span></div><div class="reality"><span class="k">Do this instead</span>Fake sites have padlocks too. Type the address yourself or use the official app.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">Good online reviews</span></div><div class="reality"><span class="k">Do this instead</span>Reviews can be faked. Look for independent evidence.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">A registered company</span></div><div class="reality"><span class="k">Do this instead</span>Registration doesn't prove a business is honest.</div></div>
 </div>
 <p>One quick check still helps with emails: tap or hover over the sender's name to see the actual address. A "bank" writing from a random Gmail address is a scam. But a genuine-looking address isn't proof either.</p>
 
@@ -888,17 +910,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Scam emails:</strong> forward to <strong>report@phishing.gov.uk</strong>.</li>
 </ul>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="callfirst"><span>Agreed with family: call one of us first, and check by calling back</span></label></li>
-  <li><label><input type="checkbox" data-id="codeword"><span>Family safe word agreed in person</span></label><button type="button" class="na-btn">Doesn't apply</button></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 11 -->
 <section id="banking">
-<h2><span class="num">11</span>Banking safeguards</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><rect x="1" y="8" width="22" height="3" fill="#faf8f3"/><rect x="4" y="14" width="6" height="2" fill="#faf8f3"/></svg>11</span>Banking safeguards</h2>
 <div class="meta"><span class="tag weekend">This weekend</span><span class="tag">10 minutes</span></div>
 <p>A few settings in your banking app limit the damage if something goes wrong:</p>
 <ul class="plain">
@@ -907,16 +924,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Take name-check warnings seriously.</strong> When you pay someone new, your bank checks the name matches the account (Confirmation of Payee). If it says "no match" or "close match", stop and check with the person directly.</li>
   <li><strong>Look at payment limits and blocks.</strong> Some banks let you lower your daily transfer limit, or block things like gambling or crypto payments.</li>
 </ul>
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="bank"><span>Payment notifications on, and I know how to freeze my card</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- identity -->
 <section id="identity">
-<h2><span class="num">12</span>Protect your identity</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><circle cx="8" cy="11" r="2.6" fill="#faf8f3"/><path d="M4 17a4 4 0 0 1 8 0z" fill="#faf8f3"/><rect x="14" y="9" width="6" height="1.8" fill="#faf8f3"/><rect x="14" y="13" width="5" height="1.8" fill="#faf8f3"/></svg>12</span>Protect your identity</h2>
 <div class="meta"><span class="tag weekend">This weekend</span><span class="tag">20 minutes</span></div>
 
 <div class="box why"><span class="label">Why it matters</span>
@@ -939,17 +952,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <p>The open register is a version of the electoral register that anyone can buy and use for any purpose, including marketing. Opting out doesn't affect your right to vote or your ability to get credit. Use the <a href="https://www.gov.uk/electoral-register/opt-out-of-the-open-register">GOV.UK register to vote service</a> or contact your council. You only need to do it once, unless you move.</p>
 <p class="src">Sources: <a href="https://www.which.co.uk/money/credit-cards-and-loans/credit-scores/how-to-check-your-credit-score-for-free-aT57P5B8YSMX">Which?: check your credit score for free</a>; <a href="https://www.cifas.org.uk/pr">Cifas</a>; <a href="https://www.gov.uk/electoral-register/opt-out-of-the-open-register">GOV.UK</a></p>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="credit"><span>Checked my credit reports this year</span></label></li>
-  <li><label><input type="checkbox" data-id="openreg"><span>Opted out of the open register</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 12 -->
 <section id="social">
-<h2><span class="num">13</span>Social media and unexpected callers</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><circle cx="8" cy="7" r="3.5"/><path d="M1 20a7 7 0 0 1 14 0v1H1z"/><circle cx="17" cy="8" r="3"/><path d="M16 21v-1a8.5 8.5 0 0 0-2.3-5.8A6 6 0 0 1 23 19v2z"/></svg>13</span>Social media and unexpected callers</h2>
 <ul class="plain">
   <li><strong>Your social media and gaming accounts</strong> are worth money to criminals, who use them to scam your friends. Turn on two-factor and never share a login code, even with a friend.</li>
   <li><strong>"I sent you a code by accident, can you send it back?"</strong> is someone stealing your account, often using a friend's account they've already taken over.</li>
@@ -966,7 +974,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <!-- 13 -->
 <section id="tracking">
-<h2><span class="num">14</span>Location, tracking and personal safety</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 1a8 8 0 0 1 8 8c0 6-8 14-8 14S4 15 4 9a8 8 0 0 1 8-8z"/><circle cx="12" cy="9" r="3" fill="#faf8f3"/></svg>14</span>Location, tracking and personal safety</h2>
 <ul class="plain">
   <li><strong>Check who can see your location.</strong> Old partners, ex-flatmates, a friend from a trip years ago.
     <span class="only-iphone"> Open the <strong>Find My</strong> app and tap <strong>People</strong>.</span>
@@ -979,16 +987,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 <div class="box alert"><span class="label">If you're worried about someone close to you</span>
 <p>If you think a partner or family member is monitoring you, be aware that changing settings or passwords could alert them. Get advice first. Refuge's <a href="https://refugetechsafety.org">tech safety site</a> has guidance, and the free, 24-hour National Domestic Abuse Helpline is <strong>0808 2000 247</strong>. In an emergency, call 999.</p>
 </div>
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="location"><span>Location sharing reviewed</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 14 -->
 <section id="computers">
-<h2><span class="num">15</span>Laptops and other devices</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="1.5"/><rect x="5" y="5" width="14" height="9" fill="#faf8f3"/><path d="M0 18h24l-1.5 3h-21z"/></svg>15</span>Laptops and other devices</h2>
 <div class="meta"><span class="tag weekend">This weekend</span><span class="tag">20 minutes</span></div>
 
 <h3>If you use a laptop</h3>
@@ -1040,27 +1044,22 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li><strong>Remove it from your account's device list.</strong></li>
 </ol>
 
-<div class="box tip"><span class="label">Thinking of replacing your computer?</span>
-<p>Security expert Alex Stamos, who previously ran security at Facebook and Yahoo, made this point on the Search Engine podcast in November 2026: if you mainly use email, browsing, banking and video calls, a <strong>tablet</strong> or a <strong>Chromebook</strong> may suit you better than a traditional laptop. They update themselves and there's far less to look after. He bought Chromebooks for his parents and in-laws for exactly this reason. A Mac or Windows laptop still makes sense if you need particular software. Either way, the scam advice applies.</p>
-</div>
+<h3>Thinking of replacing your computer?</h3>
+<blockquote class="pull"><p>Most people spend all day in a web browser. I like Chromebooks. I like iPads.</p><cite>Alex Stamos on the Search Engine podcast, November 2026</cite></blockquote>
+<p>If you mainly use email, browsing, banking and video calls, a <strong>tablet</strong> or a <strong>Chromebook</strong> may suit you better than a traditional laptop. They update themselves and there's far less to look after. Stamos bought Chromebooks for his parents and in-laws for exactly this reason. A Mac or Windows laptop still makes sense if you need particular software. Either way, the scam advice applies.</p>
 
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="laptop"><span>Laptop locked, encrypted, updating and backed up</span></label><button type="button" class="na-btn">Doesn't apply</button></li>
-  <li><label><input type="checkbox" data-id="router"><span>Wi-Fi and router passwords changed from the defaults</span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 15 -->
 <section id="legacy">
-<h2><span class="num">16</span>If something happens to you</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z"/></svg>16</span>If something happens to you</h2>
 <div class="meta"><span class="tag later">Family conversation</span></div>
 <p>If you died or were seriously ill, could your family reach your photos, pay your bills and close your accounts? Account tools help, but they don't cover everything.</p>
-<div class="box apple only-iphone"><span class="label">iPhone</span>
+<div class="box apple only-iphone"><span class="label"><span class="lt">iPhone</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <p><strong>Legacy Contact:</strong> <span class="path">Settings › [your name] › Sign-In &amp; Security › Legacy Contact</span>. They can request access to your iCloud data (such as photos and files) after your death. Print the access key and keep it with your will. It doesn't include passwords stored in your Apple account.</p>
 </div>
-<div class="box android only-android"><span class="label">Android / Google</span>
+<div class="box android only-android"><span class="label"><span class="lt">Android / Google</span><a href="#" class="os-toggle os-mini">Switch</a></span>
 <p><strong>Inactive Account Manager</strong> at <a href="https://myaccount.google.com/inactive">myaccount.google.com/inactive</a>: choose who gets access to which of your Google data if your account goes unused for a set time.</p>
 </div>
 <p>Beyond that, make sure someone you trust knows, or can find out:</p>
@@ -1071,16 +1070,12 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   <li>how to get into your password manager in an emergency (some, like Bitwarden, have an "emergency access" feature).</li>
 </ul>
 <p>The <a href="#kit">digital emergency kit</a> is a good place to record where things are, and your will is a good place to say who should look after it.</p>
-<div class="done-box"><span class="label">Done this?</span>
-<ul class="cl">
-  <li><label><input type="checkbox" data-id="legacy" data-scope="device"><span><span class="only-iphone">Legacy Contact set up</span><span class="only-android">Inactive Account Manager set up</span></span></label></li>
-</ul>
-</div>
+<p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
 
 <!-- 16 -->
 <section id="wrong">
-<h2><span class="num">17</span>If something goes wrong</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="12" cy="12" r="5" fill="#faf8f3"/><path d="M3.5 6.5 7 9M20.5 6.5 17 9M3.5 17.5 7 15M20.5 17.5 17 15" stroke="#faf8f3" stroke-width="2.6"/></svg>17</span>If something goes wrong</h2>
 <p>Speed matters. Screenshot this section or print the whole guide.</p>
 
 <h3>Your phone is lost or stolen</h3>
@@ -1149,7 +1144,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <!-- 17 -->
 <section id="kit-wrap">
-<h2 id="kit"><span class="num">18</span>Your digital emergency kit</h2>
+<h2 id="kit"><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="3" y="3" width="18" height="20" rx="2"/><rect x="8" y="1" width="8" height="4" rx="1"/><rect x="7" y="9" width="10" height="1.8" fill="#faf8f3"/><rect x="7" y="13" width="10" height="1.8" fill="#faf8f3"/><rect x="7" y="17" width="6" height="1.8" fill="#faf8f3"/></svg>18</span>Your digital emergency kit</h2>
 <p>Imagine your phone is stolen while you're away. Your passwords, codes and contacts are all on it. This one page helps you get back into your digital life. <strong>Print it, fill it in by hand, and keep it somewhere safe at home.</strong></p>
 <div class="box alert"><span class="label">Important</span>
 <p>Write down <em>where</em> things are kept, not the passwords or codes themselves. Don't type any of this into a website, including this one.</p>
@@ -1171,8 +1166,8 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <!-- 18 -->
 <section id="checklist-wrap">
-<h2 id="checklist"><span class="num">19</span>Your progress: the full checklist</h2>
-<p>Everything from the guide in one place. Ticks made in each section appear here too. Tap "Doesn't apply" for anything you don't use. Ticking every box doesn't guarantee you're secure, but every exercise makes you a little stronger.</p>
+<h2 id="checklist"><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1"/><rect x="10" y="8" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>19</span>Your progress: the full checklist</h2>
+<p>Everything from the guide in one place. Tick things off as you go. Tap "Doesn't apply" for anything you don't use. Ticking every box doesn't guarantee you're secure, but every exercise makes you a little stronger.</p>
 
 <div class="cl-group">Phone and accounts</div>
 <ul class="cl">
@@ -1229,7 +1224,7 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <!-- 20 -->
 <section id="privacy">
-<h2><span class="num">20</span>Privacy and sources</h2>
+<h2><span class="num"><svg class="ic" viewBox="0 0 24 24" fill="#e8490f" aria-hidden="true"><path d="M12 4C6 4 1.5 9 0 12c1.5 3 6 8 12 8s10.5-5 12-8c-1.5-3-6-8-12-8z"/><circle cx="12" cy="12" r="4" fill="#faf8f3"/><circle cx="12" cy="12" r="1.8"/></svg>20</span>Privacy and sources</h2>
 <h3>This website</h3>
 <ul class="plain">
   <li>You don't need an account, and the site never asks for passwords, bank details or codes.</li>
@@ -1275,7 +1270,8 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
 
 <footer>
   <p><strong>Small print:</strong> This guide isn't professional security, legal or financial advice. It's based on published guidance from official sources and online research, and while every effort has been made to keep it accurate and up to date, it's provided as is. Greg can't accept responsibility for any loss or problem arising from following it. You make changes to your own devices and accounts at your own discretion; if you're unsure, take professional advice.</p>
-  <p>Digital Workout. Questions or corrections are welcome: please contact Greg. Last checked: December 2026.</p>
+  <p>Spotted a mistake or have a suggestion? Email <a href="mailto:security@gregharris.co.uk">security@gregharris.co.uk</a>. Last checked: December 2026.</p>
+  <p>Digital Workout · <a href="https://gregharris.co.uk">gregharris.co.uk</a></p>
 </footer>
 
 </main>
@@ -1287,7 +1283,9 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
   const NA_KEY = "pas-guide-na-v1";
   const REV_KEY = "pas-guide-reviewed";
   const body = document.body;
-  const osButtons = Array.from(document.querySelectorAll(".seg button"));
+  const osButtons = [];
+  const osToggles = Array.from(document.querySelectorAll(".os-toggle"));
+  const osName = document.querySelector(".os-name");
 
   let storageOK = true;
   const store = {
@@ -1343,12 +1341,13 @@ footer { color: var(--muted); font: 0.85rem/1.5 var(--sans); margin-top: 72px; b
     os = (next === "android") ? "android" : "iphone";
     body.classList.remove("os-iphone", "os-android");
     body.classList.add("os-" + os);
-    osButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.os === os)));
+    if (osName) osName.textContent = os === "iphone" ? "iPhone" : "Android";
+    osToggles.forEach(t => { t.textContent = t.classList.contains("os-mini") ? (os === "iphone" ? "Using Android?" : "Using an iPhone?") : (os === "iphone" ? "Switch to Android" : "Switch to iPhone"); });
     store.set(OS_KEY, os);
     render();
   };
 
-  osButtons.forEach(b => b.addEventListener("click", () => setOS(b.dataset.os)));
+  osToggles.forEach(t => t.addEventListener("click", (e) => { e.preventDefault(); setOS(os === "iphone" ? "android" : "iphone"); }));
   window.addEventListener("hashchange", () => {
     const h = (location.hash || "").replace("#", "");
     if (h === "iphone" || h === "android") setOS(h);
