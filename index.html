@@ -43,7 +43,11 @@ header.hero .small { font: 500 0.85rem/1.4 var(--sans); opacity: 0.8; margin-top
 .seg { display: inline-flex; border: 1.5px solid var(--green); border-radius: 6px; overflow: hidden; }
 .seg button { font: 700 0.92rem var(--sans); border: 0; background: transparent; color: var(--green); padding: 8px 16px; min-height: 44px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--green); color: #fff; }
-.sos-link { margin-left: auto; font-size: 0.88rem; font-weight: 700; color: var(--sos); text-decoration: none; padding: 10px 2px; }
+.toc-link { margin-left: auto; font-size: 0.88rem; font-weight: 700; color: var(--green); text-decoration: none; padding: 10px 2px; }
+.sos-link .short { display: none; }
+@media (max-width: 440px) { .sos-link .long { display: none; } .sos-link .short { display: inline; } .switch-inner { gap: 8px; } .seg button { padding: 8px 12px; } }
+@media (max-width: 380px) { .switch-bar { padding: 8px 14px; } .seg button { padding: 8px 10px; font-size: 0.86rem; } .toc-link, .sos-link { font-size: 0.82rem; } .switch-inner { gap: 6px; } }
+.sos-link { font-size: 0.88rem; font-weight: 700; color: var(--sos); text-decoration: none; padding: 10px 2px; }
 body.os-iphone .only-android { display: none !important; }
 body.os-android .only-iphone { display: none !important; }
 .nojs-note { font: 0.85rem var(--sans); color: var(--muted); }
@@ -265,7 +269,8 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
       <button type="button" data-os="iphone" aria-pressed="false">iPhone</button>
       <button type="button" data-os="android" aria-pressed="false">Android</button>
     </div>
-    <a class="sos-link" href="#wrong">Something gone wrong?</a>
+    <a class="toc-link" href="#contents">Contents</a>
+    <a class="sos-link" href="#wrong"><span class="long">Something gone wrong?</span><span class="short">Gone wrong?</span></a>
   </div>
 </div>
 
@@ -275,8 +280,8 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
 
 <section class="intro" id="intro">
 <h2>Why I made this</h2>
-<p>Ever since reading about people who've had their phones stolen, then spent months in administrative, logistical and emotional hell getting everything back, and hearing about smart friends being caught out by increasingly sophisticated fraudsters, I've been reading up on personal digital security and putting what I've learned into practice.</p>
-<p>Some of these steps add a little friction. It's nothing compared with the downside of a stolen phone.</p>
+<p>Ever since reading about people who've had their phones stolen, spending months in administrative and emotional hell to get everything back, hearing about smart friends being caught out by increasingly sophisticated fraudsters, and of course news of cyber attacks almost every day, I've read up on personal digital security and made a bunch of changes to my devices and accounts.</p>
+<p>Some of these steps add a little friction but it's nothing compared with the downside of a stolen phone.</p>
 <p>This is a collection of the tips I've found most useful, with an explanation of what each one is and why it matters, to help keep the risks to a minimum. Start with the six essentials below; you don't need to do everything at once. Feedback and suggestions <a href="mailto:security@gregharris.co.uk?subject=Digital%20Workout%20feedback">welcome</a>.</p>
 </section>
 
@@ -353,7 +358,7 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
 
 
 
-<nav class="toc" aria-label="Contents">
+<nav class="toc" id="contents" aria-label="Contents">
   <h2>Contents</h2>
   <p class="toc-intro"><a href="#threats">What you're protecting against</a></p>
   <ol>
@@ -444,7 +449,7 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
 </ul>
 <p>At home you won't notice it's on. Your iPhone works out its familiar places by itself from where you regularly spend time, using <strong>Significant Locations</strong> (<span class="path">Settings › Privacy &amp; Security › Location Services › System Services › Significant Locations</span>), which must be on. You can't see or edit the list, and a new phone takes a while to learn it.</p>
 <p><strong>For extra protection:</strong> "familiar" can include your regular café, gym or local pub, which are exactly where phones get snatched. Under <strong>Require Security Delay</strong> you can choose <strong>Always</strong>, so the delay applies everywhere. The trade-off is that big account changes take you an hour longer too, even at home.</p>
-<p><strong>Use the hour.</strong> The delay only helps if you act during it. From any other device, go to icloud.com/find and choose <strong>Mark as Lost</strong> (see <a href="#wrong">If something goes wrong</a>). You'll need your Apple Account password without your phone, so make sure it's in your <a href="#kit">digital emergency kit</a>.</p>
+<p><strong>Use the hour.</strong> The delay only helps if you act during it. From any other device, go to icloud.com/find and choose <strong>Mark as Lost</strong> (see <a href="#wrong">If something goes wrong</a>). You'll need your Apple Account password without your phone, so make sure you know it, or that your <a href="#kit">digital emergency kit</a> says where to find it.</p>
 <p>It needs two-factor on your Apple Account, Find My switched on and Significant Locations on, and it only helps if it's on <em>before</em> the phone is stolen.</p>
 <p class="src">Source: <a href="https://support.apple.com/120340">Apple: About Stolen Device Protection</a></p>
 </div>
@@ -895,15 +900,17 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
 <h3>Old ways of spotting scams that no longer work</h3>
 <p><strong>Why the old warning signs don't work any more:</strong> AI can now write flawless messages in any style, clone a voice from a few seconds of audio, and make fake videos. Criminals can also fake the number you see on your phone. So a message or call that looks and sounds right proves nothing. Check through a route you already trust.</p>
 <div class="myths">
-  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">Bad spelling or grammar</span></div><div class="reality"><span class="k">Do this instead</span>AI writes flawless messages. Check independently.</div></div>
-  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">Recognising someone's voice</span></div><div class="reality"><span class="k">Do this instead</span>Voices can be cloned. Call them back on the number you know.</div></div>
-  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">The caller's number looks right</span></div><div class="reality"><span class="k">Do this instead</span>Numbers can be faked. Hang up and call back.</div></div>
-  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">The sender's email address looks right</span></div><div class="reality"><span class="k">Do this instead</span>Addresses can be faked and real accounts hacked. Don't act on the message; go to the website or app yourself.</div></div>
-  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">A padlock in the browser</span></div><div class="reality"><span class="k">Do this instead</span>Fake sites have padlocks too. Type the address yourself or use the official app.</div></div>
-  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">Good online reviews</span></div><div class="reality"><span class="k">Do this instead</span>Reviews can be faked. Look for independent evidence.</div></div>
-  <div class="myth-row"><div class="myth"><span class="k">Don\'t rely on</span><span class="mt">A registered company</span></div><div class="reality"><span class="k">Do this instead</span>Registration doesn't prove a business is honest.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don't rely on</span><span class="mt">Bad spelling or grammar</span></div><div class="reality"><span class="k">Do this instead</span>AI writes flawless messages. Check independently.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don't rely on</span><span class="mt">Recognising someone's voice</span></div><div class="reality"><span class="k">Do this instead</span>Voices can be cloned. Call them back on the number you know.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don't rely on</span><span class="mt">The caller's number looks right</span></div><div class="reality"><span class="k">Do this instead</span>Numbers can be faked. Hang up and call back.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don't rely on</span><span class="mt">The sender's email address looks right</span></div><div class="reality"><span class="k">Do this instead</span>Addresses can be faked and real accounts hacked. Don't act on the message; go to the website or app yourself.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don't rely on</span><span class="mt">A padlock in the browser</span></div><div class="reality"><span class="k">Do this instead</span>Fake sites have padlocks too. Type the address yourself or use the official app.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don't rely on</span><span class="mt">Good online reviews</span></div><div class="reality"><span class="k">Do this instead</span>Reviews can be faked. Look for independent evidence.</div></div>
+  <div class="myth-row"><div class="myth"><span class="k">Don't rely on</span><span class="mt">A registered company</span></div><div class="reality"><span class="k">Do this instead</span>Registration doesn't prove a business is honest.</div></div>
 </div>
 <p>One quick check still helps with emails: tap or hover over the sender's name to see the actual address. A "bank" writing from a random Gmail address is a scam. But a genuine-looking address isn't proof either.</p>
+<p><strong>Let your password manager be the check.</strong> It only fills in your password on the real website. If it doesn't offer to fill in on a sign-in page you reached from a link, treat that as a warning sign, and don't copy and paste your password in by hand. Passkeys work the same way: they simply won't work on a fake site.</p>
+<p><strong>Scammers use the news as cover.</strong> After a big outage, data breach or bank IT failure, expect messages like "your account was affected, please verify your details". Treat any urgent request for money, passwords or codes as suspicious, even if it mentions something that really happened.</p>
 
 <h3>Shopping on websites you don't know</h3>
 <ul class="plain">
@@ -955,6 +962,7 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
   <li><strong>Know where the "freeze card" button is</strong> in your banking app, so you can use it in seconds.</li>
   <li><strong>Take name-check warnings seriously.</strong> When you pay someone new, your bank checks the name matches the account (Confirmation of Payee). If it says "no match" or "close match", stop and check with the person directly.</li>
   <li><strong>Look at payment limits and blocks.</strong> Some banks let you lower your daily transfer limit, or block things like gambling or crypto payments.</li>
+  <li><strong>Don't repeat a payment that seems to fail.</strong> If a payment freezes or shows an error, it may still have gone through. Note the time and any reference number, then check your account or call your bank before trying again.</li>
 </ul>
 <p class="done-link"><a href="#checklist">Done this section? Tick it off in your progress list</a></p>
 </section>
@@ -1059,6 +1067,15 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
   </div>
 </div>
 <p>Tablets follow the phone advice: an iPad follows the iPhone steps and an Android tablet the Android ones.</p>
+
+<h3>Email on a computer</h3>
+<ul class="plain">
+  <li><strong>Attachments are riskier on a laptop.</strong> A phone mostly just previews a file, but a laptop can run it. Be wary of unexpected zip files, files ending .exe, .html or .iso, and Word or Excel files that ask you to "Enable content" or "Enable editing" to see them. If you weren't expecting it, check with the sender another way first.</li>
+  <li><strong>Hover before you click.</strong> Rest the mouse over a link and the real web address appears in the bottom corner of the screen. If an email from "HMRC" points somewhere else, don't click.</li>
+  <li><strong>"Someone shared a document with you" emails</strong> (DocuSign, OneDrive, Google Drive, invoices) often lead to a fake sign-in page. If you're expecting the document, go to the site yourself.</li>
+  <li><strong>QR codes in emails.</strong> A code asking you to "scan to verify your account" moves you to your phone, where the address is harder to check. Real companies rarely do this.</li>
+  <li><strong>Borrowed or shared computers:</strong> sign out of your email when you've finished, and don't let the browser save your password.</li>
+</ul>
 
 <h3>Home Wi-Fi and smart devices</h3>
 <ul class="plain">
@@ -1192,6 +1209,7 @@ blockquote.pull cite { font: 500 0.85rem/1.4 var(--sans); color: var(--muted); f
   <div class="row">Where my separate backups (drives) are kept</div>
   <div class="row">Important family phone numbers</div>
 </div>
+<p class="no-print"><strong>Test it with the internet off.</strong> Put your phone in aeroplane mode and check you can still open your password manager and see your passwords. Most keep a copy on the device, but it's worth knowing before you need it.</p>
 <button type="button" class="btn" data-print="kit">Print the emergency kit</button>
 <p class="src no-print">If the button doesn't work, use your browser's Print or Share menu.</p>
 </section>
